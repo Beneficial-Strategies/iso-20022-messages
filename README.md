@@ -12,7 +12,7 @@ This is the contract of the family. Almost every other tool is built on **the in
 * the **readers** (the XML and JSON serializers, [Validation.Xml](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Validation.Xml) and [Validation.Xml.Payloads](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Validation.Xml.Payloads)) read a document *into an interface*, with objects the [Factory](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Factory) makes for it;
 * the **Factory** writes the classes that implement them, and the **Samples** build their objects against them;
 * the **saga toolkit** consumes and publishes messages typed by these interfaces;
-* the **ready-made records** of [BeneficialStrategies.Iso20022](https://www.nuget.org/packages/BeneficialStrategies.Iso20022) are just one implementation, a convenient one, and nothing above depends on them.
+* the **ready-made records** of [BeneficialStrategies.Iso20022.Messages.Records](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Messages.Records), written from these interfaces by a source generator, are just one implementation, a convenient one, and nothing above depends on them.
 
 Because the interface is the contract and the implementation is interchangeable, **a legacy system can start to take part in an ISO 20022 architecture without being replaced.** The `Invoice`, `Payment` or `Customer` class you have had for years can implement one of these interfaces (map its members onto the interface's), and from then on the validators accept it, a consumer typed to the interface takes it, and the rest of the tooling treats it as what it now is. You adopt as much of the standard as you want, one component at a time, and keep your domain objects. Nothing in the rest of the family needs to know yours is not one of ours.
 
@@ -109,14 +109,14 @@ The interfaces are only the shape. Something has to implement them, and the pack
 | You want | Package | |
 |---|---|---|
 | a class of your own | this package | the examples above |
-| a ready-made class for every message, component and choice | [BeneficialStrategies.Iso20022](https://www.nuget.org/packages/BeneficialStrategies.Iso20022) | the records implement these interfaces, with XML and JSON serialization |
+| a ready-made class for every message, component and choice | [BeneficialStrategies.Iso20022.Messages.Records](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Messages.Records) | immutable records that implement these interfaces, with XML and JSON serialization |
 | classes made for you, on the fly, as you ask for an interface | [BeneficialStrategies.Iso20022.Factory](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Factory) | no implementation library needed |
 | the rules the types cannot express, checked on anything that implements the interface | [BeneficialStrategies.Iso20022.Messages.Validation](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Messages.Validation) | written for these interfaces |
-| valid and invalid objects to use in tests | `BeneficialStrategies.Iso20022.Samples` | built through the Factory |
+| valid and invalid objects to use in tests | [BeneficialStrategies.Iso20022.Messages.Samples](https://www.nuget.org/packages/BeneficialStrategies.Iso20022.Messages.Samples) | built through the Factory |
 
 ### How the interfaces are shaped
 
-* **Namespaces are those of the records:** `IGroupHeader93` is in `BeneficialStrategies.Iso20022.Components`, a message such as `IFIToFICustomerCreditTransferV14` in its business area (`BeneficialStrategies.Iso20022.pacs`), a choice in `BeneficialStrategies.Iso20022.Choices`.
+* **Namespaces are those of the records package:** `IGroupHeader93` is in `BeneficialStrategies.Iso20022.Components`, a message such as `IFIToFICustomerCreditTransferV14` in its business area (`BeneficialStrategies.Iso20022.pacs`), a choice in `BeneficialStrategies.Iso20022.Choices`.
 * **An interface is flat:** it lists every member of its own version and inherits nothing but the marker of its kind.
 * **Nullability is the `required` of the records:** a required member is not nullable, an optional one is, and a member that may repeat is an `IEnumerable<T>`.
 * **A choice is an interface and each variant derives from it:** `Choices.PartyIdentification8Choice.IBICOrBEI` derives from `IPartyIdentification8Choice`.
