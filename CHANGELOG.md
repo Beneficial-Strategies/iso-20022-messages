@@ -2,6 +2,12 @@
 
 The versions of this package have three parts, `design.breaking.compatible`: the first changes with a redesign, the second with a change that breaks existing users, the third with every other change. Newest first. Each entry is written from the issues closed since the previous release.
 
+## 1.1.0 (2026-12-05)
+
+* Breaking change: Requires Primitives 1.2.0 (below 1.3.0), where the numeric values of codes changed. Rebuild anything compiled against an earlier version (#20).
+* Changed: Readme incorrectly references  BeneficialStrategies.Iso20022 (#18).
+* Known issue: Interfaces differ from the specification: member ids, types, tags, definitions (#17).
+
 ## 1.0.1 (2026-10-25)
 
 * Added: First stable release: the interfaces of 1.0.1-alpha, depending on the stable Primitives 1.1.1 or later (#14).
